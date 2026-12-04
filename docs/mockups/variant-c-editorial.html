@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Accountable — Editorial mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #F0F4F5;
+    --panel: #FFFFFF;
+    --midnight: #073B4C;
+    --midnight-70: rgba(7, 59, 76, 0.7);
+    --midnight-50: rgba(7, 59, 76, 0.5);
+    --sea-mist: #CDD8DB;
+    --sea-green: #06D6A0;
+    --sea-green-dark: #049c76;
+    --marigold: #FFC145;
+    --marigold-dark: #c88e1d;
+    --coral: #F78C6B;
+    --cerulean: #118AB2;
+    --raspberry: #EF476F;
+    --shadow: 0 2px 4px rgba(7,59,76,0.03), 0 8px 24px rgba(7,59,76,0.06);
+    --radius: 16px;
+    --font-sans: "Instrument Sans", system-ui, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--midnight);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+  aside.sidebar {
+    padding: 32px 24px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .brand {
+    font-family: var(--font-serif); font-size: 32px; letter-spacing: -0.02em;
+    margin-bottom: 36px; color: var(--midnight);
+    line-height: 1;
+  }
+  .brand .dot { color: var(--sea-green); }
+  .brand small { display: block; font-family: var(--font-sans); font-size: 11px; color: var(--midnight-70); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+  nav a {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 14px; border-radius: 10px;
+    text-decoration: none; color: var(--midnight-70);
+    font-weight: 500; font-size: 15px;
+  }
+  nav a.active { background: var(--panel); color: var(--midnight); font-weight: 600; box-shadow: var(--shadow); }
+  nav a .icon { width: 20px; text-align: center; opacity: 0.85; }
+
+  main { padding: 36px 48px 72px; }
+  .topbar { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; gap: 32px; }
+  .greeting { }
+  .greeting .serif {
+    font-family: var(--font-serif); font-size: 44px;
+    letter-spacing: -0.02em; line-height: 1.05;
+    font-weight: 400;
+  }
+  .greeting .serif em { font-style: italic; color: var(--sea-green-dark); font-weight: 400; }
+  .greeting .sub { font-size: 14px; color: var(--midnight-70); margin-top: 8px; font-family: var(--font-mono); }
+  .topbar .actions { display: flex; gap: 12px; align-items: center; flex: none; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 14px; cursor: pointer; border: 0; }
+  .btn-primary { background: var(--sea-green); color: var(--midnight); }
+  .search { background: var(--panel); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 8px; width: 260px; font-size: 13px; color: var(--midnight-70); box-shadow: var(--shadow); }
+
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+  .panel { background: var(--panel); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+  .panel h3 { font-family: var(--font-serif); font-size: 20px; font-weight: 400; color: var(--midnight); margin: 0 0 20px; letter-spacing: -0.01em; }
+  .panel h3 em { font-style: italic; color: var(--sea-green-dark); }
+
+  .kpi { display: flex; flex-direction: column; gap: 6px; }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--midnight-70); font-weight: 600; }
+  .kpi .value { font-family: var(--font-mono); font-size: 44px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; margin-top: 10px; color: var(--midnight); }
+  .kpi .delta { font-size: 13px; color: var(--sea-green-dark); font-weight: 500; margin-top: 6px; font-family: var(--font-mono); }
+  .kpi .delta.neg { color: var(--raspberry); }
+
+  .chart svg { width: 100%; height: 260px; display: block; }
+
+  .funnel-bar { display: flex; align-items: center; margin: 14px 0; gap: 14px; }
+  .funnel-bar .label { width: 108px; font-size: 14px; font-weight: 500; }
+  .funnel-bar .fill { height: 30px; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding: 0 10px; color: var(--midnight); font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+  .funnel-bar .amount { margin-left: auto; font-family: var(--font-mono); font-size: 13px; color: var(--midnight-70); }
+
+  .follow { display: flex; align-items: center; padding: 14px 0; gap: 12px; }
+  .follow + .follow { border-top: 1px solid var(--page); }
+  .follow .meta { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .follow .title { font-weight: 500; font-size: 14px; }
+  .follow .sub { font-size: 12.5px; color: var(--midnight-70); }
+  .pill { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; font-family: var(--font-mono); }
+  .pill.due-today { background: rgba(6,214,160,0.22); color: var(--sea-green-dark); }
+  .pill.overdue { background: rgba(239,71,111,0.18); color: var(--raspberry); }
+  .check { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--midnight-50); display: inline-block; flex: none; }
+
+  .activity-item { display: flex; align-items: flex-start; gap: 16px; padding: 14px 0; }
+  .activity-item + .activity-item { border-top: 1px solid var(--page); }
+  .activity-item .icon-slot { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex: none; color: #fff; font-weight: 600; }
+  .activity-item .icon-slot.note { background: var(--marigold-dark); }
+  .activity-item .icon-slot.call { background: var(--cerulean); }
+  .activity-item .icon-slot.email { background: var(--coral); }
+  .activity-item .icon-slot.stage { background: var(--sea-green-dark); }
+  .activity-item .body { flex: 1; }
+  .activity-item .body .title { font-weight: 500; font-size: 14px; }
+  .activity-item .body .sub { font-size: 12.5px; color: var(--midnight-70); margin-top: 2px; }
+  .activity-item .when { font-size: 12px; color: var(--midnight-70); font-family: var(--font-mono); white-space: nowrap; margin-top: 10px; }
+
+  .pipeline-bar { display: flex; align-items: baseline; margin: 56px 0 24px; gap: 32px; }
+  .pipeline-bar h2 { font-family: var(--font-serif); font-size: 36px; margin: 0; font-weight: 400; letter-spacing: -0.02em; }
+  .pipeline-bar h2 em { font-style: italic; color: var(--sea-green-dark); }
+  .pipeline-bar .totals { margin-left: auto; display: flex; gap: 32px; }
+  .pipeline-bar .totals span { font-size: 12px; color: var(--midnight-70); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; display: flex; flex-direction: column; gap: 4px; }
+  .pipeline-bar .totals b { font-family: var(--font-mono); font-weight: 600; color: var(--midnight); font-size: 20px; letter-spacing: -0.01em; }
+
+  .board { display: grid; grid-template-columns: repeat(4, 1fr) 0.7fr 0.7fr; gap: 16px; }
+  .column { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); min-height: 500px; display: flex; flex-direction: column; overflow: hidden; }
+  .column.muted { background: var(--sea-mist); box-shadow: none; }
+  .column header.col-head {
+    padding: 16px 16px 14px;
+    color: var(--midnight);
+    position: relative;
+  }
+  .column.new header.col-head { background: var(--sea-green); }
+  .column.qualified header.col-head { background: var(--marigold); }
+  .column.proposal header.col-head { background: var(--coral); }
+  .column.negotiation header.col-head { background: var(--cerulean); color: #fff; }
+  .column header .title { display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+  .column.muted header .title { color: rgba(7,59,76,0.55); padding: 16px 16px 14px; }
+  .column.won header.col-head, .column.lost header.col-head { background: transparent; padding: 16px 16px 14px; }
+  .col-totals { display: flex; justify-content: space-between; font-size: 12px; font-family: var(--font-mono); margin-top: 6px; opacity: 0.85; }
+  .column.negotiation .col-totals { color: #fff; opacity: 0.9; }
+  .cards { padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .add-btn { margin: 6px 0 0; padding: 10px; background: rgba(255,255,255,0.4); border: 1px dashed rgba(7,59,76,0.2); border-radius: 8px; color: var(--midnight); font-size: 12.5px; font-weight: 600; text-align: center; }
+  .column.negotiation .add-btn { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.3); }
+  .card { background: var(--panel); border-radius: 10px; box-shadow: 0 1px 3px rgba(7,59,76,0.08); padding: 12px 14px; }
+  .column.muted .card { background: #FAFBFC; box-shadow: none; }
+  .card .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .card .name { font-weight: 600; font-size: 14px; letter-spacing: -0.01em; }
+  .card .value { font-family: var(--font-mono); font-weight: 600; font-size: 13px; white-space: nowrap; }
+  .card.won .value, .card.lost .value { color: var(--midnight-70); }
+  .card .meta-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--midnight-70); gap: 6px; }
+  .card .meta-row .who { }
+  .card .meta-row .date { font-family: var(--font-mono); }
+  .card .meta-row .date.overdue { color: var(--raspberry); font-weight: 600; }
+  .card.overdue { position: relative; }
+  .card.overdue::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 0 3px 3px 0; background: var(--raspberry); }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">Accountable<span class="dot">.</span><small>Business OS · MVP</small></div>
+    <nav>
+      <a href="#" class="active"><span class="icon">▦</span> Dashboard</a>
+      <a href="#"><span class="icon">▢</span> Organizations</a>
+      <a href="#"><span class="icon">●</span> Contacts</a>
+      <a href="#"><span class="icon">◆</span> Deals</a>
+      <a href="#"><span class="icon">⫴</span> Pipeline</a>
+    </nav>
+  </aside>
+  <main>
+    <section id="dashboard">
+      <div class="topbar">
+        <div class="greeting">
+          <div class="serif">Good morning, Ramya — <em>a quieter November,</em> but one that's already closed.</div>
+          <div class="sub">Friday, November 27, 2026 · $8,750 won this month · 4 follow-ups waiting</div>
+        </div>
+        <div class="actions">
+          <div class="search">🔍 Search</div>
+          <button class="btn btn-primary">+ Log activity</button>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="panel" style="grid-column: span 3;">
+          <div class="kpi"><span class="label">Open pipeline</span><span class="value">$310,750</span><span class="delta">9 deals in motion</span></div>
+        </div>
+        <div class="panel" style="grid-column: span 3;">
+          <div class="kpi"><span class="label">Expected</span><span class="value">$165,438</span><span class="delta">Weighted by probability</span></div>
+        </div>
+        <div class="panel" style="grid-column: span 3;">
+          <div class="kpi"><span class="label">Won · November</span><span class="value">1</span><span class="delta">Lumen Nov Retainer</span></div>
+        </div>
+        <div class="panel" style="grid-column: span 3;">
+          <div class="kpi"><span class="label">Revenue · November</span><span class="value">$8,750</span><span class="delta neg">−30% vs October</span></div>
+        </div>
+
+        <div class="panel chart" style="grid-column: span 8;">
+          <h3>Revenue won, <em>month by month</em></h3>
+          <svg viewBox="0 0 640 260" preserveAspectRatio="none">
+            <defs><linearGradient id="fillC" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#06D6A0" stop-opacity="0.32"/><stop offset="1" stop-color="#06D6A0" stop-opacity="0"/></linearGradient></defs>
+            <g stroke="#CDD8DB" stroke-width="1" stroke-dasharray="2,4">
+              <line x1="50" y1="40" x2="620" y2="40"/><line x1="50" y1="120" x2="620" y2="120"/><line x1="50" y1="200" x2="620" y2="200"/>
+            </g>
+            <g font-family="JetBrains Mono" font-size="11" fill="#073B4C" opacity="0.6">
+              <text x="4" y="44">$32k</text><text x="4" y="124">$16k</text><text x="4" y="204">$0</text>
+            </g>
+            <g font-family="JetBrains Mono" font-size="11" fill="#073B4C" opacity="0.6" text-anchor="middle">
+              <text x="75"  y="232">Dec</text><text x="123" y="232">Jan</text><text x="171" y="232">Feb</text><text x="219" y="232">Mar</text>
+              <text x="267" y="232">Apr</text><text x="315" y="232">May</text><text x="363" y="232">Jun</text><text x="411" y="232">Jul</text>
+              <text x="459" y="232">Aug</text><text x="507" y="232">Sep</text><text x="555" y="232">Oct</text><text x="603" y="232">Nov</text>
+            </g>
+            <path d="M75,200 L123,174 L171,200 L219,128 L267,200 L315,200 L363,154 L411,52 L459,170 L507,108 L555,138 L603,156" fill="none" stroke="#06D6A0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M75,200 L123,174 L171,200 L219,128 L267,200 L315,200 L363,154 L411,52 L459,170 L507,108 L555,138 L603,156 L603,200 L75,200 Z" fill="url(#fillC)"/>
+            <g fill="#06D6A0">
+              <circle cx="75"  cy="200" r="4" stroke="#fff" stroke-width="2"/><circle cx="123" cy="174" r="4" stroke="#fff" stroke-width="2"/><circle cx="171" cy="200" r="4" stroke="#fff" stroke-width="2"/>
+              <circle cx="219" cy="128" r="4" stroke="#fff" stroke-width="2"/><circle cx="267" cy="200" r="4" stroke="#fff" stroke-width="2"/><circle cx="315" cy="200" r="4" stroke="#fff" stroke-width="2"/>
+              <circle cx="363" cy="154" r="4" stroke="#fff" stroke-width="2"/><circle cx="411" cy="52"  r="5" stroke="#fff" stroke-width="2"/><circle cx="459" cy="170" r="4" stroke="#fff" stroke-width="2"/>
+              <circle cx="507" cy="108" r="4" stroke="#fff" stroke-width="2"/><circle cx="555" cy="138" r="4" stroke="#fff" stroke-width="2"/><circle cx="603" cy="156" r="4" stroke="#fff" stroke-width="2"/>
+            </g>
+            <g font-family="JetBrains Mono" font-size="10" fill="#073B4C" font-weight="600" text-anchor="middle">
+              <text x="411" y="40">$31k · Jul</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel" style="grid-column: span 4;">
+          <h3>What's <em>waiting</em></h3>
+          <div class="follow"><span class="check"></span><div class="meta"><span class="title">Call Maya Patel</span><span class="sub">Stellaris Analytics</span></div><span class="pill due-today">Today</span></div>
+          <div class="follow"><span class="check"></span><div class="meta"><span class="title">Globex contract terms</span><span class="sub">Rafael Costa</span></div><span class="pill due-today">Today</span></div>
+          <div class="follow"><span class="check"></span><div class="meta"><span class="title">Send proposal to HopeWorks</span><span class="sub">Priya Rao</span></div><span class="pill overdue">Nov 24</span></div>
+          <div class="follow"><span class="check"></span><div class="meta"><span class="title">Check in with Priya Rao</span><span class="sub">HopeWorks Platform</span></div><span class="pill overdue">Nov 20</span></div>
+        </div>
+
+        <div class="panel chart" style="grid-column: span 6;">
+          <h3>Open <em>by stage</em></h3>
+          <svg viewBox="0 0 480 260" preserveAspectRatio="none">
+            <g font-family="JetBrains Mono" font-size="11" fill="#073B4C" opacity="0.6">
+              <text x="4" y="44">$140k</text><text x="4" y="124">$70k</text><text x="4" y="204">$0</text>
+            </g>
+            <g stroke="#CDD8DB" stroke-width="1" stroke-dasharray="2,4">
+              <line x1="50" y1="40" x2="470" y2="40"/><line x1="50" y1="120" x2="470" y2="120"/><line x1="50" y1="200" x2="470" y2="200"/>
+            </g>
+            <rect x="80"  y="165" width="72" height="35" fill="#06D6A0" rx="6"/>
+            <rect x="180" y="120" width="72" height="80" fill="#FFC145" rx="6"/>
+            <rect x="280" y="44"  width="72" height="156" fill="#F78C6B" rx="6"/>
+            <rect x="380" y="20"  width="72" height="180" fill="#118AB2" rx="6"/>
+            <g font-family="Instrument Sans" font-size="13" fill="#073B4C" text-anchor="middle">
+              <text x="116" y="226">New</text><text x="216" y="226">Qualified</text><text x="316" y="226">Proposal</text><text x="416" y="226">Negotiation</text>
+            </g>
+            <g font-family="JetBrains Mono" font-size="12" fill="#073B4C" text-anchor="middle" font-weight="600">
+              <text x="116" y="158">$22.5k</text><text x="216" y="114">$53.3k</text><text x="316" y="38">$105.5k</text><text x="416" y="14">$129.5k</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel" style="grid-column: span 6;">
+          <h3>Value through the <em>funnel</em></h3>
+          <div class="funnel-bar"><span class="label">New</span><span class="fill" style="width: 100%; background: #06D6A0;"></span><span class="amount">$22,500</span></div>
+          <div class="funnel-bar"><span class="label">Qualified</span><span class="fill" style="width: 76%; background: #FFC145;"></span><span class="amount">$53,250</span></div>
+          <div class="funnel-bar"><span class="label">Proposal</span><span class="fill" style="width: 60%; background: #F78C6B;"></span><span class="amount">$105,500</span></div>
+          <div class="funnel-bar"><span class="label">Negotiation</span><span class="fill" style="width: 42%; background: #118AB2; color: #fff;"></span><span class="amount">$129,500</span></div>
+          <div class="funnel-bar"><span class="label">Won</span><span class="fill" style="width: 18%; background: #049c76; color: #fff;"></span><span class="amount">$8,750</span></div>
+        </div>
+
+        <div class="panel" style="grid-column: span 12;">
+          <h3>Recent <em>activity</em></h3>
+          <div class="activity-item"><span class="icon-slot call">C</span><div class="body"><div class="title">Call with Maya Patel</div><div class="sub">Stellaris Analytics · $92,000 · Negotiation</div></div><span class="when">Today · 10:14</span></div>
+          <div class="activity-item"><span class="icon-slot stage">→</span><div class="body"><div class="title">Moved Globex Integration from Qualified to Proposal</div><div class="sub">Rafael Costa · $68,000</div></div><span class="when">Today · 09:42</span></div>
+          <div class="activity-item"><span class="icon-slot email">@</span><div class="body"><div class="title">Email to Jonas Weber</div><div class="sub">Acme Website Refresh · $18,000 · New</div></div><span class="when">Today · 08:30</span></div>
+          <div class="activity-item"><span class="icon-slot stage">→</span><div class="body"><div class="title">Moved Lumen Nov Retainer to Won</div><div class="sub">Ava Chen · $8,750</div></div><span class="when">Nov 12</span></div>
+          <div class="activity-item"><span class="icon-slot note">N</span><div class="body"><div class="title">Note on Umbra EHR Pilot</div><div class="sub">Procurement meeting booked for next Tuesday</div></div><span class="when">Nov 11</span></div>
+          <div class="activity-item"><span class="icon-slot stage">→</span><div class="body"><div class="title">Moved Umbra EHR Pilot from New to Qualified</div><div class="sub">Sana Hussein · $42,000</div></div><span class="when">Nov 10</span></div>
+          <div class="activity-item"><span class="icon-slot call">C</span><div class="body"><div class="title">Call with Priya Rao</div><div class="sub">HopeWorks Platform · $14,000 · Proposal</div></div><span class="when">Nov 9</span></div>
+          <div class="activity-item"><span class="icon-slot email">@</span><div class="body"><div class="title">Email thread with Felix Nowak</div><div class="sub">Northwind Starter Plan · $4,500 · New</div></div><span class="when">Nov 8</span></div>
+          <div class="activity-item"><span class="icon-slot note">N</span><div class="body"><div class="title">Note on Stellaris Analytics</div><div class="sub">Legal review requested, target close pushed to December</div></div><span class="when">Nov 7</span></div>
+          <div class="activity-item"><span class="icon-slot stage">→</span><div class="body"><div class="title">Moved Northwind Renewal to Won</div><div class="sub">Felix Nowak · $12,500</div></div><span class="when">Oct 28</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <div class="pipeline-bar">
+        <h2>The <em>pipeline</em></h2>
+        <div class="totals">
+          <span>Total<b class="num">$310,750</b></span>
+          <span>Expected<b class="num">$165,438</b></span>
+        </div>
+        <button class="btn btn-primary">+ Add deal</button>
+      </div>
+      <div class="board">
+        <div class="column new">
+          <header class="col-head">
+            <div class="title"><span>New</span><span class="num">2</span></div>
+            <div class="col-totals"><span class="num">$22,500</span><span class="num">Exp $2,250</span></div>
+          </header>
+          <div class="cards">
+            <div class="add-btn">+ Add a deal</div>
+            <div class="card">
+              <div class="top"><div class="name">Acme Website Refresh</div><div class="value">$18,000</div></div>
+              <div class="meta-row"><span class="who">Acme Corp · Jonas Weber</span><span class="date">Dec 18</span></div>
+            </div>
+            <div class="card">
+              <div class="top"><div class="name">Northwind Starter Plan</div><div class="value">$4,500</div></div>
+              <div class="meta-row"><span class="who">Northwind · Felix Nowak</span><span class="date">Dec 5</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="column qualified">
+          <header class="col-head">
+            <div class="title"><span>Qualified</span><span class="num">2</span></div>
+            <div class="col-totals"><span class="num">$53,250</span><span class="num">Exp $13,313</span></div>
+          </header>
+          <div class="cards">
+            <div class="add-btn">+ Add a deal</div>
+            <div class="card">
+              <div class="top"><div class="name">Umbra EHR Pilot</div><div class="value">$42,000</div></div>
+              <div class="meta-row"><span class="who">Umbra Health · Sana Hussein</span><span class="date">Jan 15</span></div>
+            </div>
+            <div class="card">
+              <div class="top"><div class="name">Lumen Ad Campaign</div><div class="value">$11,250</div></div>
+              <div class="meta-row"><span class="who">Lumen Media · Ava Chen</span><span class="date">Dec 12</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="column proposal">
+          <header class="col-head">
+            <div class="title"><span>Proposal</span><span class="num">3</span></div>
+            <div class="col-totals"><span class="num">$105,500</span><span class="num">Exp $52,750</span></div>
+          </header>
+          <div class="cards">
+            <div class="add-btn">+ Add a deal</div>
+            <div class="card">
+              <div class="top"><div class="name">Globex Integration</div><div class="value">$68,000</div></div>
+              <div class="meta-row"><span class="who">Globex · Rafael Costa</span><span class="date">Dec 20</span></div>
+            </div>
+            <div class="card">
+              <div class="top"><div class="name">Initech ERP Addon</div><div class="value">$23,500</div></div>
+              <div class="meta-row"><span class="who">Initech · Owen Clark</span><span class="date">Dec 10</span></div>
+            </div>
+            <div class="card overdue">
+              <div class="top"><div class="name">HopeWorks Platform</div><div class="value">$14,000</div></div>
+              <div class="meta-row"><span class="who">HopeWorks · Priya Rao</span><span class="date overdue">Nov 10</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="column negotiation">
+          <header class="col-head">
+            <div class="title"><span>Negotiation</span><span class="num">2</span></div>
+            <div class="col-totals"><span class="num">$129,500</span><span class="num">Exp $97,125</span></div>
+          </header>
+          <div class="cards">
+            <div class="add-btn">+ Add a deal</div>
+            <div class="card">
+              <div class="top"><div class="name">Stellaris Analytics</div><div class="value">$92,000</div></div>
+              <div class="meta-row"><span class="who">Stellaris Finance · Maya Patel</span><span class="date">Dec 22</span></div>
+            </div>
+            <div class="card">
+              <div class="top"><div class="name">Acme Expansion</div><div class="value">$37,500</div></div>
+              <div class="meta-row"><span class="who">Acme Corp · Jonas Weber</span><span class="date">Dec 8</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="column muted won">
+          <header class="col-head">
+            <div class="title"><span>✓ Won</span><span class="num">5</span></div>
+            <div class="col-totals"><span class="num">$87,450</span></div>
+          </header>
+          <div class="cards">
+            <div class="card won">
+              <div class="top"><div class="name">Lumen Nov Retainer</div><div class="value">$8,750</div></div>
+              <div class="meta-row"><span class="who">Lumen Media</span><span class="date">Nov 12</span></div>
+            </div>
+            <div class="card won">
+              <div class="top"><div class="name">Northwind Renewal</div><div class="value">$12,500</div></div>
+              <div class="meta-row"><span class="who">Northwind</span><span class="date">Oct 28</span></div>
+            </div>
+            <div class="card won">
+              <div class="top"><div class="name">Lumen Q3 Buy</div><div class="value">$19,800</div></div>
+              <div class="meta-row"><span class="who">Lumen Media</span><span class="date">Sep 12</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="column muted lost">
+          <header class="col-head">
+            <div class="title"><span>Lost</span><span class="num">2</span></div>
+            <div class="col-totals"><span class="num">$53,000</span></div>
+          </header>
+          <div class="cards">
+            <div class="card lost">
+              <div class="top"><div class="name">Globex RFP</div><div class="value">$45,000</div></div>
+              <div class="meta-row"><span class="who">Globex</span><span class="date">Oct 3</span></div>
+            </div>
+            <div class="card lost">
+              <div class="top"><div class="name">Stellaris Pilot</div><div class="value">$8,000</div></div>
+              <div class="meta-row"><span class="who">Stellaris Finance</span><span class="date">Aug 20</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
